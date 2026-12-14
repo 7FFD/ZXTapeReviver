@@ -10,6 +10,7 @@
 # Code modification and distribution of any kind is not allowed without direct
 # permission of the Author.
 #*******************************************************************************
+CONFIG+=sdk_no_version_check
 
 QT += quick gui quickcontrols2 multimedia
 

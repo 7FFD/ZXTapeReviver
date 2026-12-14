@@ -1,0 +1,47 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "mdir: build",
+			"command": "mkdir",
+			"args": [ "-p", "${workspaceFolder}/build" ],
+			"options": {
+				"cwd": "${workspaceFolder}/build", 
+			}
+		},
+		{
+			"type": "shell",
+			"label": "env",
+			"command": "env",
+			"args": [  ],
+			"options": {
+				"cwd": "${workspaceFolder}/build", 
+				"env": {"PATH": "/opt/homebrew/Cellar/qt@5/5.15.17/bin" }
+			}
+		},
+		{
+			"dependsOn": ["mdir: build"],
+			"type": "shell",
+			"label": "qmake",
+			"command": "qmake",
+			"args": [ "../ZXTapeReviver.pro" ],
+			"options": {
+				"cwd": "${workspaceFolder}/build",
+				"env": {"PATH": "/opt/homebrew/Cellar/qt@5/5.15.17/bin:${env:PATH}" 
+				}
+			}	
+		},
+		{
+			//"dependsOn": ["mdir: build", "qmake"],
+			"type": "shell",
+			"label": "make",
+			"command": "make",
+			"options": {
+				"cwd": "${workspaceFolder}/build", 
+				"env": {"PATH": "/opt/homebrew/Cellar/qt@5/5.15.17/bin:${env:PATH}" 
+			}
+		},
+		
+	]
+}
